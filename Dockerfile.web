@@ -1,0 +1,12 @@
+FROM php:7.4-apache
+
+# Install ekstensi PHP yang dibutuhkan daloRADIUS
+RUN docker-php-ext-install mysqli pdo pdo_mysql
+RUN a2enmod rewrite
+
+# Copy source code daloRADIUS
+COPY ./daloradius /var/www/html/
+
+# Set working directory ke folder setup (installer daloRADIUS versi baru)
+WORKDIR /var/www/html/setup
+
